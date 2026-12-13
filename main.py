@@ -1,10 +1,11 @@
-from os import*;del open
-i=getenv('MAKEFUN_INPUT_DIR','/input');o=getenv('MAKEFUN_OUTPUT_DIR','/output');f=listdir(i)[0]
-t=iter(open(i+'/'+f).read().split());n=next;a=[]
-for _ in range(int(n(t))):
- R=int(n(t));W=int(n(t))+1;g='#'*W+'#'.join(n(t)for _ in range(R))+'#'*W
- e=g.index('E');q=v={g.index('S')};d=0
- while q and e not in q:
-  q={x for p in q for x in(p-1,p+1,p-W,p+W)if g[x]!='#'}-v;v|=q;d+=1
- a+=str(d if e in q else-1),
-open(o+'/'+f[:-3]+'.out','w').write('\n'.join(a))
+import os,glob
+d=os.getenv
+p=glob.glob(d('MAKEFUN_INPUT_DIR')+'/*')[0]
+a=iter(open(p).read().split())
+o=''
+for _ in' '*int(next(a)):
+ R,C=int(next(a)),int(next(a));w=C+1;g='#'*w+'#'.join(next(a)for _ in' '*R)+'#'*w;s,e=map(g.find,'SE');v=f={s};n=0
+ while f and e not in f:
+  f={q for x in f for q in(x-1,x+1,x-w,x+w)if g[q]>'#'and q not in v};v|=f;n+=1
+ o+=f'{n*(e in f)or-1}\n'
+open(d('MAKEFUN_OUTPUT_DIR')+'/'+p[p.rfind('/')+1:-2]+'out','w').write(o)
